@@ -2,17 +2,53 @@
   "name": "phuimusicapp",
   "version": "1.0.0",
   "main": "index.js",
+  "private": true,
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "start": "npx expo start -c",
+    "android": "npx expo start --android",
+    "ios": "npx expo start --ios",
+    "web": "npx expo start --web",
+    "clean": "rm -rf node_modules yarn.lock package-lock.json",
+    "clean:cache": "rm -rf .expo dist web-build",
+    "clean:metro": "rm -rf $TMPDIR/metro-* $TMPDIR/haste-map-*",
+    "clean:all": "yarn clean:cache && yarn clean:metro && yarn clean",
+    "reinstall": "yarn clean:all && yarn install",
+    "reset": "yarn clean:all && yarn install && npx expo start -c",
+    "doctor": "npx expo-doctor"
   },
   "dependencies": {
-    "expo": "~54.0.10",
+    "@expo-google-fonts/poppins": "^0.4.1",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-community/slider": "5.0.1",
+    "@react-native-masked-view/masked-view": "0.3.2",
+    "@react-navigation/native": "^7.1.17",
+    "@react-navigation/native-stack": "^7.3.26",
+    "expo": "54.0.13",
+    "expo-asset": "~12.0.9",
+    "expo-av": "~16.0.7",
+    "expo-file-system": "~19.0.17",
+    "expo-font": "14.0.9",
+    "expo-linear-gradient": "~15.0.7",
     "expo-status-bar": "~3.0.8",
+    "node-libs-react-native": "^1.2.1",
+    "raw-loader": "^4.0.2",
     "react": "19.1.0",
-    "react-native": "0.81.4"
+    "react-dom": "19.1.0",
+    "react-native": "0.81.4",
+    "react-native-safe-area-context": "^5.6.1",
+    "react-native-screens": "~4.16.0"
   },
-  "private": true
+  "devDependencies": {
+    "expo-module-scripts": "^5.0.7"
+  },
+  "expo": {
+    "sdkVersion": "54.0.0",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "icon": "./assets/music.png",
+    "entryPoint": "index.js"
+  }
 }
